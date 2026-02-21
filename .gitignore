@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+wandb/
+checkpoints/
+dataset/
+vis_data.npz
+.vscode/
