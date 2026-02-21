@@ -23,9 +23,10 @@ foreach ($ds in $datasets) {
 
     # 1. Run Baseline (Original CARD)
     Write-Host "  -> Running Baseline (CARD)..."
-    python $script_path --task_name long_term_forecast --is_training 1 `
+    $model_id_baseline = "$($ds.name)_96_96_Baseline"
+    python -u $script_path --task_name long_term_forecast --is_training 1 `
         --root_path $root_path --data_path $($ds.path) `
-        --model_id $($ds.name)_96_96_Baseline `
+        --model_id $model_id_baseline `
         --model CARD --data $($ds.data) --features M `
         --seq_len $($ds.seq_len) --label_len 48 --pred_len $($ds.pred_len) `
         --e_layers 2 --d_layers 1 --factor 3 --enc_in 7 --dec_in 7 --c_out 7 `
@@ -35,9 +36,10 @@ foreach ($ds in $datasets) {
 
     # 2. Run AMD-CARD (With MD-CARD and CMR)
     Write-Host "  -> Running AMD-CARD (Ours)..."
-    python $script_path --task_name long_term_forecast --is_training 1 `
+    $model_id_amd = "$($ds.name)_96_96_AMD_CARD"
+    python -u $script_path --task_name long_term_forecast --is_training 1 `
         --root_path $root_path --data_path $($ds.path) `
-        --model_id $($ds.name)_96_96_AMD_CARD `
+        --model_id $model_id_amd `
         --model CARD --data $($ds.data) --features M `
         --seq_len $($ds.seq_len) --label_len 48 --pred_len $($ds.pred_len) `
         --e_layers 2 --d_layers 1 --factor 3 --enc_in 7 --dec_in 7 --c_out 7 `
